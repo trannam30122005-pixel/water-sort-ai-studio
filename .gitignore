@@ -8,6 +8,7 @@ backend/data/videos/*
 frontend/node_modules/
 frontend/dist/
 *.tsbuildinfo
+_upload_github/
 .env
 .env.local
 *.log
