@@ -1,0 +1,96 @@
+{
+  "training_seconds": 7.5,
+  "level_predictor": {
+    "algorithm": "RandomForestRegressor (Multi-Target: Fail Rate & Booster Rate)",
+    "corpus_size": 400,
+    "holdout_size": 80,
+    "fail_rate_mae": 0.0398,
+    "fail_rate_r2": 0.9549,
+    "booster_rate_mae": 0.0308,
+    "booster_rate_r2": 0.9395,
+    "feature_importances": [
+      {
+        "feature": "casual_win_rate",
+        "importance": 0.5067
+      },
+      {
+        "feature": "optimal_moves",
+        "importance": 0.1478
+      },
+      {
+        "feature": "num_colors",
+        "importance": 0.1187
+      },
+      {
+        "feature": "empty_tubes",
+        "importance": 0.0753
+      },
+      {
+        "feature": "mystery_ratio",
+        "importance": 0.0517
+      },
+      {
+        "feature": "num_tubes",
+        "importance": 0.0034
+      },
+      {
+        "feature": "color_entropy",
+        "importance": 0.0028
+      },
+      {
+        "feature": "casual_deadlock_rate",
+        "importance": 0.001
+      },
+      {
+        "feature": "buried_depth_mean",
+        "importance": 0.0
+      }
+    ]
+  },
+  "churn_predictor": {
+    "algorithm": "RandomForestClassifier (7-Day Churn Risk)",
+    "corpus_size": 3000,
+    "holdout_size": 600,
+    "roc_auc": 0.9087,
+    "f1_score": 0.7673,
+    "positive_rate": 0.3083,
+    "feature_importances": [
+      {
+        "feature": "recent_loss_streak",
+        "importance": 0.0117
+      },
+      {
+        "feature": "recent_win_rate",
+        "importance": 0.0108
+      },
+      {
+        "feature": "restart_per_level",
+        "importance": 0.0094
+      },
+      {
+        "feature": "deadlock_rate",
+        "importance": 0.0008
+      },
+      {
+        "feature": "extra_tube_used_rate",
+        "importance": 0.0006
+      },
+      {
+        "feature": "avg_moves_over_optimal",
+        "importance": 0.0
+      },
+      {
+        "feature": "undo_per_level",
+        "importance": 0.0
+      },
+      {
+        "feature": "avg_duration_sec",
+        "importance": 0.0
+      },
+      {
+        "feature": "highest_level_reached",
+        "importance": 0.0
+      }
+    ]
+  }
+}
