@@ -16,6 +16,7 @@ from backend.ai.bots import (
     run_playtest,
 )
 from backend.ai.solver import get_hint, solve_astar
+from backend.auth import require_admin
 from backend.config import ARTIFACTS_DIR
 from backend.db.models import LevelRecord
 from backend.db.session import get_db
@@ -63,7 +64,7 @@ def api_hint(body: BoardRequest) -> dict[str, Any]:
     return {"move": list(move), "reason": "optimal"}
 
 
-@router.post("/solve")
+@router.post("/solve", dependencies=[Depends(require_admin)])
 def api_solve(body: SolveRequest, request: Request) -> dict[str, Any]:
     errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
     if errs:
@@ -105,7 +106,7 @@ def api_solve(body: SolveRequest, request: Request) -> dict[str, Any]:
     }
 
 
-@router.post("/playtest")
+@router.post("/playtest", dependencies=[Depends(require_admin)])
 def api_playtest(body: PlaytestRequest, request: Request) -> dict[str, Any]:
     errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
     if errs:
@@ -120,7 +121,7 @@ def api_playtest(body: PlaytestRequest, request: Request) -> dict[str, Any]:
     )
 
 
-@router.post("/batch-qa")
+@router.post("/batch-qa", dependencies=[Depends(require_admin)])
 def api_batch_qa(
     body: BatchQARequest,
     request: Request,
@@ -173,7 +174,7 @@ def api_batch_qa(
     }
 
 
-@router.get("/ppo-metrics")
+@router.get("/ppo-metrics", dependencies=[Depends(require_admin)])
 def api_ppo_metrics() -> dict[str, Any]:
     path = ARTIFACTS_DIR / "ppo_training_metrics.json"
     if not path.exists():
@@ -181,7 +182,7 @@ def api_ppo_metrics() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@router.post("/export-report")
+@router.post("/export-report", dependencies=[Depends(require_admin)])
 def api_export_report(body: ExportReportRequest) -> PlainTextResponse:
     content = format_qa_report(body.batch_result, body.format)
     media_map = {"csv": "text/csv", "json": "application/json", "markdown": "text/markdown"}

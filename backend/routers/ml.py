@@ -2,13 +2,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from backend.auth import require_admin
 from backend.engine.watersort import CAPACITY, WaterSortState, validate_level
 from backend.ml.predictors import get_ml_model_info
 
-router = APIRouter(prefix="/api/ml", tags=["ml"])
+router = APIRouter(prefix="/api/ml", tags=["ml"], dependencies=[Depends(require_admin)])
 
 
 class PredictLevelRequest(BaseModel):

@@ -11,7 +11,7 @@ from backend.db.models import LevelRecord, PlaySessionRecord
 from backend.db.seed import seed_if_empty
 from backend.db.session import SessionLocal, init_db
 from backend.ml.predictors import ChurnMLPredictor, LevelDifficultyMLPredictor
-from backend.routers import ai, analytics, genai, levels, ml, telemetry
+from backend.routers import admin, ai, analytics, genai, levels, ml, telemetry
 
 
 @asynccontextmanager
@@ -43,6 +43,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(admin.router)
 app.include_router(levels.router)
 app.include_router(ai.router)
 app.include_router(telemetry.router)

@@ -3,10 +3,11 @@ from __future__ import annotations
 import re
 from typing import Any, Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from backend.auth import require_admin
 from backend.automation.comfyui_builder import build_comfyui_api_prompt, build_comfyui_ui_workflow
 from backend.automation.theme_engine import PRESET_THEMES, generate_theme
 from backend.automation.video_ad import render_video_ad
@@ -44,12 +45,12 @@ def api_theme_presets() -> list[dict[str, Any]]:
     return [{**v, "used_fallback": False, "fallback_reason": None} for v in PRESET_THEMES.values()]
 
 
-@router.post("/theme")
+@router.post("/theme", dependencies=[Depends(require_admin)])
 def api_generate_theme(body: ThemeRequest) -> dict[str, Any]:
     return generate_theme(prompt=body.prompt, provider=body.provider, api_key=body.api_key)
 
 
-@router.post("/comfyui-workflow")
+@router.post("/comfyui-workflow", dependencies=[Depends(require_admin)])
 def api_comfyui_workflow(body: ComfyUIWorkflowRequest) -> dict[str, Any]:
     return {
         "ui_workflow": build_comfyui_ui_workflow(
@@ -67,7 +68,7 @@ def api_comfyui_workflow(body: ComfyUIWorkflowRequest) -> dict[str, Any]:
     }
 
 
-@router.post("/video-ad")
+@router.post("/video-ad", dependencies=[Depends(require_admin)])
 def api_render_video_ad(body: VideoAdRequest) -> dict[str, Any]:
     errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
     if errs:
@@ -81,7 +82,7 @@ def api_render_video_ad(body: VideoAdRequest) -> dict[str, Any]:
     }
 
 
-@router.get("/videos/{filename}")
+@router.get("/videos/{filename}", dependencies=[Depends(require_admin)])
 def api_get_video(filename: str) -> FileResponse:
     if not SAFE_VIDEO_NAME_RE.match(filename):
         raise HTTPException(status_code=400, detail="Invalid video filename.")

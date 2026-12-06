@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api, HealthDTO, LevelDTO, ThemeDTO } from '../api/client';
+import { api, getAdminToken, HealthDTO, LevelDTO, setAdminToken, ThemeDTO } from '../api/client';
 
 export type StudioTab = 'play' | 'lab' | 'ai' | 'analytics' | 'genai';
 
@@ -38,10 +38,14 @@ function getOrCreatePlayerId(): string {
 
 interface StudioContextValue {
   playerId: string;
+  isAdmin: boolean;
+  loginAdmin: (passcode: string) => Promise<void>;
+  logoutAdmin: () => void;
   activeTab: StudioTab;
   setActiveTab: (tab: StudioTab) => void;
   activeTheme: ThemeDTO;
   setActiveTheme: (theme: ThemeDTO) => void;
+  themePresets: ThemeDTO[];
   levels: LevelDTO[];
   refreshLevels: () => Promise<void>;
   selectedLevel: LevelDTO | null;
@@ -56,8 +60,10 @@ const StudioContext = createContext<StudioContextValue | null>(null);
 
 export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [playerId] = useState<string>(() => getOrCreatePlayerId());
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<StudioTab>('play');
   const [activeTheme, setActiveTheme] = useState<ThemeDTO>(DEFAULT_THEME);
+  const [themePresets, setThemePresets] = useState<ThemeDTO[]>([DEFAULT_THEME]);
   const [levels, setLevels] = useState<LevelDTO[]>([]);
   const [selectedLevel, setSelectedLevel] = useState<LevelDTO | null>(null);
   const [health, setHealth] = useState<HealthDTO | null>(null);
@@ -69,6 +75,18 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       return [];
     }
   });
+
+  const loginAdmin = useCallback(async (passcode: string) => {
+    const res = await api.adminLogin(passcode);
+    setAdminToken(res.token);
+    setIsAdmin(true);
+  }, []);
+
+  const logoutAdmin = useCallback(() => {
+    setAdminToken(null);
+    setIsAdmin(false);
+    setActiveTab('play');
+  }, []);
 
   const refreshLevels = useCallback(async () => {
     try {
@@ -83,6 +101,34 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   useEffect(() => {
     void refreshLevels();
     api.health().then(setHealth).catch(() => setHealth(null));
+    api
+      .themePresets()
+      .then((list) => setThemePresets([DEFAULT_THEME, ...list]))
+      .catch(() => setThemePresets([DEFAULT_THEME]));
+
+    // Support recruiter/admin deep-link (?admin=PASSCODE) or restore session token
+    const params = new URLSearchParams(window.location.search);
+    const urlPass = params.get('admin');
+    if (urlPass) {
+      api
+        .adminLogin(urlPass)
+        .then((res) => {
+          setAdminToken(res.token);
+          setIsAdmin(true);
+          params.delete('admin');
+          const clean = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}`;
+          window.history.replaceState({}, '', clean);
+        })
+        .catch(() => setIsAdmin(false));
+    } else if (getAdminToken()) {
+      api
+        .adminVerify()
+        .then(() => setIsAdmin(true))
+        .catch(() => {
+          setAdminToken(null);
+          setIsAdmin(false);
+        });
+    }
   }, [refreshLevels]);
 
   const markCompleted = useCallback((id: number) => {
@@ -107,10 +153,14 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     <StudioContext.Provider
       value={{
         playerId,
+        isAdmin,
+        loginAdmin,
+        logoutAdmin,
         activeTab,
         setActiveTab,
         activeTheme,
         setActiveTheme,
+        themePresets,
         levels,
         refreshLevels,
         selectedLevel,

@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from backend.ai.bots import compute_difficulty_score, run_bot_episode
 from backend.ai.level_gen import auto_balance_level, generate_level
 from backend.ai.solver import solve_astar
+from backend.auth import require_admin
 from backend.db.models import LevelRecord
 from backend.db.session import get_db
 from backend.engine.features import extract_structural_features
@@ -91,7 +92,7 @@ def get_level(
     return serialize_level(rec)
 
 
-@router.post("")
+@router.post("", dependencies=[Depends(require_admin)])
 def save_custom_level(body: SaveLevelRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
     errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
     if errs:
@@ -136,7 +137,7 @@ def save_custom_level(body: SaveLevelRequest, db: Session = Depends(get_db)) -> 
     return serialize_level(rec)
 
 
-@router.delete("/{level_id}")
+@router.delete("/{level_id}", dependencies=[Depends(require_admin)])
 def delete_custom_level(
     level_id: int,
     player_id: str = Query(...),
@@ -150,7 +151,7 @@ def delete_custom_level(
     return {"deleted": True, "id": level_id}
 
 
-@router.post("/generate")
+@router.post("/generate", dependencies=[Depends(require_admin)])
 def api_generate_level(body: GenerateLevelRequest) -> dict[str, Any]:
     return generate_level(
         num_colors=body.num_colors,
@@ -161,7 +162,7 @@ def api_generate_level(body: GenerateLevelRequest) -> dict[str, Any]:
     )
 
 
-@router.post("/analyze")
+@router.post("/analyze", dependencies=[Depends(require_admin)])
 def api_analyze_level(body: BoardPayload, request: Request) -> dict[str, Any]:
     errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
     if errs:
@@ -206,7 +207,7 @@ def api_analyze_level(body: BoardPayload, request: Request) -> dict[str, Any]:
     }
 
 
-@router.post("/balance")
+@router.post("/balance", dependencies=[Depends(require_admin)])
 def api_balance_level(body: BalanceLevelRequest) -> dict[str, Any]:
     errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
     if errs:

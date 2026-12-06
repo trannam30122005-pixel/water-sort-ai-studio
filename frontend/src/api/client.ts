@@ -1,9 +1,38 @@
 export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const ADMIN_TOKEN_KEY = 'ws_admin_token';
+
+export function getAdminToken(): string | null {
+  try {
+    return sessionStorage.getItem(ADMIN_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setAdminToken(token: string | null): void {
+  try {
+    if (token) {
+      sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
+    } else {
+      sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+    }
+  } catch {
+    // ignore
+  }
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = getAdminToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...((init?.headers as Record<string, string>) || {}),
+  };
+  if (token) {
+    headers['X-Admin-Token'] = token;
+  }
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
     ...init,
+    headers,
   });
   if (!res.ok) {
     let msg = `HTTP ${res.status}`;
@@ -58,6 +87,12 @@ export interface HealthDTO {
 
 export const api = {
   health: () => request<HealthDTO>('/api/health'),
+  adminLogin: (passcode: string) =>
+    request<{ token: string; is_admin: boolean }>('/api/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ passcode }),
+    }),
+  adminVerify: () => request<{ is_admin: boolean }>('/api/admin/verify'),
   listLevels: (playerId: string) =>
     request<LevelDTO[]>(`/api/levels?player_id=${encodeURIComponent(playerId)}`),
   saveLevel: (payload: {
@@ -106,9 +141,13 @@ export const api = {
     request<any>('/api/ai/batch-qa', { method: 'POST', body: JSON.stringify(payload) }),
   ppoMetrics: () => request<any>('/api/ai/ppo-metrics'),
   exportQAReport: async (batch_result: any, format: 'csv' | 'json' | 'markdown') => {
+    const token = getAdminToken();
     const res = await fetch(`${API_BASE}/api/ai/export-report`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'X-Admin-Token': token } : {}),
+      },
       body: JSON.stringify({ batch_result, format }),
     });
     if (!res.ok) throw new Error(`Export failed (${res.status})`);
@@ -153,5 +192,9 @@ export const api = {
     style: 'fail_ad' | 'pro_showcase';
     hook_text?: string;
   }) => request<any>('/api/genai/video-ad', { method: 'POST', body: JSON.stringify(payload) }),
-  videoUrl: (path: string) => `${API_BASE}${path}`,
+  videoUrl: (path: string) => {
+    const token = getAdminToken();
+    const sep = path.includes('?') ? '&' : '?';
+    return token ? `${API_BASE}${path}${sep}token=${encodeURIComponent(token)}` : `${API_BASE}${path}`;
+  },
 };

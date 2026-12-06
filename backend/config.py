@@ -18,3 +18,7 @@ DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DEFAULT_SQLITE_PATH}")
 
 _raw_cors = os.getenv("CORS_ORIGINS", "*")
 CORS_ORIGINS = [c.strip() for c in _raw_cors.split(",") if c.strip()] or ["*"]
+
+# Studio Admin passcode (override via env var ADMIN_PASSCODE in production!)
+ADMIN_PASSCODE = os.getenv("ADMIN_PASSCODE", "admin123")
+ADMIN_SECRET = os.getenv("ADMIN_SECRET", f"watersort-studio-hmac::{ADMIN_PASSCODE}")

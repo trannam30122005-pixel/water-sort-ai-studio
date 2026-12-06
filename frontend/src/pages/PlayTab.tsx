@@ -58,7 +58,7 @@ function isThemeDark(theme: ThemeDTO): boolean {
 const CONFETTI_COLORS = ['#FF5E7E', '#38BDF8', '#22C55E', '#F59E0B', '#A855F7', '#F97316'];
 
 export const PlayTab: React.FC = () => {
-  const { levels, selectedLevel, setSelectedLevel, activeTheme, playerId, completedIds, markCompleted } =
+  const { isAdmin, levels, selectedLevel, setSelectedLevel, activeTheme, playerId, completedIds, markCompleted } =
     useStudio();
 
   const [board, setBoard] = useState<WaterSortState | null>(null);
@@ -474,7 +474,9 @@ export const PlayTab: React.FC = () => {
                   >
                     {lvl.difficulty_tier}
                   </span>
-                  <span className="text-slate-500">Độ khó {lvl.ai_difficulty_score}</span>
+                  <span className="text-slate-500">
+                    {isAdmin ? `Độ khó ${lvl.ai_difficulty_score}` : `${lvl.tubes.length} ống`}
+                  </span>
                   {hasMystery && (
                     <span className="rounded-full bg-violet-100 px-2 py-0.5 text-violet-700">Ẩn ?</span>
                   )}
@@ -583,20 +585,24 @@ export const PlayTab: React.FC = () => {
                 >
                   Bước đi: {movesCount}
                 </span>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 ${
-                    darkStage ? 'bg-sky-500/25 text-sky-200' : 'bg-sky-100/90 text-sky-800'
-                  }`}
-                >
-                  Tối ưu: {selectedLevel?.optimal_moves ?? '-'} bước
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 ${
-                    darkStage ? 'bg-amber-500/25 text-amber-200' : 'bg-amber-100/90 text-amber-800'
-                  }`}
-                >
-                  Độ khó: {selectedLevel?.ai_difficulty_score ?? '-'}/100
-                </span>
+                {isAdmin && (
+                  <>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 ${
+                        darkStage ? 'bg-sky-500/25 text-sky-200' : 'bg-sky-100/90 text-sky-800'
+                      }`}
+                    >
+                      Tối ưu: {selectedLevel?.optimal_moves ?? '-'} bước
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 ${
+                        darkStage ? 'bg-amber-500/25 text-amber-200' : 'bg-amber-100/90 text-amber-800'
+                      }`}
+                    >
+                      Độ khó AI: {selectedLevel?.ai_difficulty_score ?? '-'}/100
+                    </span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -721,9 +727,11 @@ export const PlayTab: React.FC = () => {
                     Tuyệt vời! Bạn qua màn trong {movesCount} bước!
                   </p>
                   <p className="text-xs font-semibold text-slate-500">
-                    {aiTookOver
-                      ? 'Ván này do AI giải mẫu (không tính vào thống kê người chơi thật).'
-                      : 'Dữ liệu ván chơi thật của bạn đã được cập nhật sang Tab 4 (Analytics & ML)!'}
+                    {!isAdmin
+                      ? 'Sẵn sàng chinh phục màn tiếp theo chưa nào?'
+                      : aiTookOver
+                        ? 'Ván này do AI giải mẫu (không tính vào thống kê người chơi thật).'
+                        : 'Dữ liệu ván chơi thật của bạn đã được cập nhật sang Tab 4 (Analytics & ML)!'}
                   </p>
                 </div>
               </div>
@@ -777,8 +785,9 @@ export const PlayTab: React.FC = () => {
           </div>
         </div>
 
-        {/* Friendly Watch AI Play Card */}
-        <div className="studio-card p-4 flex flex-wrap items-center justify-between gap-4">
+        {/* Admin-only Watch AI Play Card */}
+        {isAdmin && (
+          <div className="studio-card p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
               <Bot className="h-5 w-5" />
@@ -839,6 +848,7 @@ export const PlayTab: React.FC = () => {
             )}
           </div>
         </div>
+        )}
       </section>
 
       {/* Friendly Simulated Rewarded Ad Modal */}
@@ -850,8 +860,9 @@ export const PlayTab: React.FC = () => {
             </div>
             <h3 className="mt-3 font-display text-lg font-bold text-slate-900">Mở khóa +1 Ống trống</h3>
             <p className="mt-1.5 text-xs font-medium text-slate-600 leading-relaxed">
-              Mô phỏng cơ chế Rewarded Ad của game Hybrid-casual. Lượt dùng booster này sẽ được ghi nhận vào Dashboard
-              phân tích & mô hình ML ở Tab 4.
+              {isAdmin
+                ? 'Mô phỏng cơ chế Rewarded Ad của game Hybrid-casual. Lượt dùng booster này sẽ được ghi nhận vào Dashboard phân tích & mô hình ML ở Tab 4.'
+                : 'Thêm 1 ống rỗng để có thêm khoảng trống sắp xếp màu dễ dàng hơn!'}
             </p>
             <div className="mt-5 flex justify-center gap-3">
               <button

@@ -8,7 +8,8 @@ import { LevelLabTab } from './pages/LevelLabTab';
 import { PlayTab } from './pages/PlayTab';
 
 const TabContent: React.FC = () => {
-  const { activeTab } = useStudio();
+  const { isAdmin, activeTab } = useStudio();
+  if (!isAdmin) return <PlayTab />;
   switch (activeTab) {
     case 'play':
       return <PlayTab />;

@@ -7,10 +7,11 @@ import numpy as np
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from backend.auth import require_admin
 from backend.db.models import LevelRecord, PlaySessionRecord
 from backend.db.session import get_db
 
-router = APIRouter(prefix="/api/analytics", tags=["analytics"])
+router = APIRouter(prefix="/api/analytics", tags=["analytics"], dependencies=[Depends(require_admin)])
 
 
 @router.get("/overview")

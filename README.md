@@ -61,9 +61,12 @@ Open `http://localhost:5173`.
 
 1. **Backend → Hugging Face Spaces (Free 16GB RAM Docker):**
    - Create a new **Docker Space** on Hugging Face, push this repository, and point the Space's `Dockerfile` to `backend/Dockerfile` (or copy `backend/Dockerfile` to repo root).
+   - Set env var `ADMIN_PASSCODE` (defaults to `admin123` locally — change this in production!) to protect Admin Studio tabs & APIs (`Level Lab`, `AI/RL Tester`, `Analytics & ML`, `GenAI/Video Ad`) from public players.
    - Set optional env var `DATABASE_URL` (e.g. Supabase PostgreSQL) for persistent cross-restart telemetry, or keep default SQLite.
    - Your API will be live at `https://<your-user>-<your-space>.hf.space`.
 2. **Frontend → Vercel (Free Static SPA):**
    - Import this repository in Vercel with **Root Directory = `frontend`**.
    - Add environment variable: `VITE_API_BASE_URL=https://<your-user>-<your-space>.hf.space`.
-   - Deploy — share the Vercel URL directly on your CV/GitHub so anyone can play immediately!
+   - Deploy:
+     - **Public players** opening `https://your-app.vercel.app/` see only the clean **Water Sort Puzzle** game (with quick theme switching & real gameplay telemetry).
+     - **Admins / Recruiters** click the **Admin** lock button in the top-right (or open `https://your-app.vercel.app/?admin=<YOUR_ADMIN_PASSCODE>`) to unlock all 5 Studio Workbench tabs!
