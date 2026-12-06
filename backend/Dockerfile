@@ -2,7 +2,6 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Install minimal runtime deps for Pillow / PyAV
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 \
     libglib2.0-0 \
@@ -14,7 +13,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend ./backend
 
-# Hugging Face Spaces expects port 7860
+RUN mkdir -p /app/backend/data/videos && chmod -R 777 /app/backend/data
+
 ENV PORT=7860
 ENV CORS_ORIGINS=*
 EXPOSE 7860
