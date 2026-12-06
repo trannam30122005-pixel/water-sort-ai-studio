@@ -1,24 +1,124 @@
 @import "tailwindcss";
 
-@keyframes pourPulse {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.06); opacity: 1; }
+@layer base {
+  body {
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-color: #FBF7F0;
+    color: #1E293B;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  }
 }
 
-@keyframes floatLift {
-  from { transform: translateY(0px); }
-  to { transform: translateY(-14px); }
+/* Tactile friendly claymorphic surfaces */
+.studio-card {
+  background: #FFFFFF;
+  border: 2px solid #EAE1D5;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 24px -6px rgba(120, 95, 65, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.9);
 }
 
-.tube-selected {
-  transform: translateY(-16px) scale(1.04);
+.studio-well {
+  background: #F6F0E6;
+  border: 1.5px solid #E6DBCC;
+  border-radius: 1rem;
 }
 
-.tube-pouring-src {
-  transform: translateY(-22px) rotate(12deg);
+.tactile-btn {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background-color 150ms ease;
+}
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Tube selection & pouring motion */
+@keyframes hintPulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.85), 0 10px 24px rgba(245, 158, 11, 0.32);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.95), 0 14px 28px rgba(245, 158, 11, 0.45);
+  }
+}
+
+@keyframes streamDash {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes splashDrop {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+  70% { opacity: 0.95; }
+  100% { transform: translate(var(--tx, 12px), var(--ty, -18px)) scale(0.15); opacity: 0; }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  25% { opacity: 0.65; }
+  100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+}
+
+@keyframes corkDrop {
+  0% { transform: translateY(-18px) scale(0.8); opacity: 0; }
+  65% { transform: translateY(2px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+@keyframes sparkleBurst {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--sx, 20px), var(--sy, -26px)) scale(1) rotate(90deg); opacity: 0; }
+}
+
+@keyframes confettiDrop {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(260px) rotate(540deg); opacity: 0; }
+}
+
+.tube-selected-lift {
+  transform: translateY(-20px) scale(1.04);
 }
 
 .tube-hint-ring {
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.9), 0 0 24px rgba(250, 204, 21, 0.45);
-  animation: pourPulse 1.1s infinite ease-in-out;
+  animation: hintPulse 1.15s infinite ease-in-out;
+}
+
+.pour-stream-line {
+  stroke-dasharray: 14 6;
+  animation: streamDash 0.28s linear infinite;
+}
+
+.splash-droplet {
+  animation: splashDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.liquid-bubble {
+  animation: bubbleRise 2.4s ease-in infinite;
+}
+
+.cork-pop {
+  animation: corkDrop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.sparkle-particle {
+  animation: sparkleBurst 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.confetti-piece {
+  animation: confettiDrop 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tube-hint-ring,
+  .pour-stream-line,
+  .splash-droplet,
+  .liquid-bubble,
+  .cork-pop,
+  .sparkle-particle,
+  .confetti-piece {
+    animation: none !important;
+  }
 }

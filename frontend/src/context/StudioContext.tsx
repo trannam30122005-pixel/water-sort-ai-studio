@@ -4,22 +4,22 @@ import { api, HealthDTO, LevelDTO, ThemeDTO } from '../api/client';
 export type StudioTab = 'play' | 'lab' | 'ai' | 'analytics' | 'genai';
 
 export const DEFAULT_THEME: ThemeDTO = {
-  name: 'Crystal Lab',
+  name: 'Sunlit Atelier',
   palette: [
-    '#38BDF8', '#F43F5E', '#10B981', '#F59E0B', '#A855F7',
-    '#EC4899', '#06B6D4', '#84CC16', '#FB923C', '#6366F1',
+    '#FF5E7E', '#38BDF8', '#22C55E', '#F59E0B', '#A855F7',
+    '#FB7185', '#14B8A6', '#84CC16', '#F97316', '#6366F1',
   ],
   liquid_names: [
-    'Sky Serum', 'Ruby Elixir', 'Emerald Gel', 'Amber Ion', 'Amethyst Flux',
-    'Rose Plasma', 'Cyan Isotope', 'Lime Catalyst', 'Solar Essence', 'Indigo Core',
+    'Strawberry Pop', 'Sky Soda', 'Mint Splash', 'Honey Mango', 'Grape Fizz',
+    'Peach Blossom', 'Ocean Lagoon', 'Green Apple', 'Tangerine Jam', 'Blueberry Dew',
   ],
-  background_css: 'linear-gradient(145deg, #090D1F 0%, #131B36 52%, #0B1224 100%)',
-  background_rgb_top: [9, 13, 31],
-  background_rgb_bottom: [19, 27, 54],
+  background_css: 'linear-gradient(180deg, #E8F6FF 0%, #FFF8EE 58%, #FDECC8 100%)',
+  background_rgb_top: [232, 246, 255],
+  background_rgb_bottom: [253, 236, 200],
   tube_style: 'glass',
-  art_direction: 'Sleek futuristic glass flasks with glowing refractive studio liquids and crisp specular highlights.',
-  sdxl_prompt: 'casual mobile puzzle game asset, stylized glossy crystal laboratory test tubes filled with vibrant glowing layered liquids, clean vector-3d hybrid rendering, rim lighting, isolated on dark navy studio background',
-  sdxl_negative_prompt: 'blurry, muddy colors, text, watermark, realistic photo clutter',
+  art_direction: 'Warm sunlit wooden workshop with crystal-clear playful bottles and juicy candy-bright liquids.',
+  sdxl_prompt: 'casual mobile puzzle game asset, sunlit cozy wooden workshop shelf with glossy crystal bottles filled with juicy fruit-colored layered liquids, Pixar-like soft lighting, warm friendly palette',
+  sdxl_negative_prompt: 'dark gritty, neon horror, blurry, text, watermark, messy clutter',
   ad_hook: '99% GET STUCK AT MOVE 7 — CAN YOU BEAT IT?',
 };
 
