@@ -69,3 +69,31 @@ def test_unsolvable_analyze_and_video_path_traversal_blocked():
 
         ml_info = client.get("/api/ml/model-info")
         assert ml_info.status_code == 200 and ml_info.json()["churn_predictor"]["roc_auc"] >= 0.75
+
+
+def test_review_fixes_malformed_ai_and_custom_level_get_isolation():
+    with TestClient(app) as client:
+        # Finding #1: Malformed board (impossible color counts) must return HTTP 422 fast on AI endpoints
+        bad_board = {
+            "tubes": [[0, 1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7], [5, 6, 7, 0], [6, 7, 0, 1], [7, 0, 1], [], []],
+            "mystery_counts": [0] * 10,
+        }
+        assert client.post("/api/ai/solve", json={**bad_board, "agent": "astar"}).status_code == 422
+        assert client.post("/api/ai/hint", json=bad_board).status_code == 422
+        assert client.post("/api/ai/playtest", json={**bad_board, "episodes_per_bot": 2}).status_code == 422
+
+        # Finding #2: GET /api/levels/{id} must isolate custom levels by player_id
+        saved = client.post(
+            "/api/levels",
+            json={
+                "name": "Private Craft",
+                "tubes": [[0, 0, 1, 1], [1, 1, 0, 0], [], []],
+                "mystery_counts": [0, 0, 0, 0],
+                "owner_player_id": "owner-secret-1",
+            },
+        )
+        assert saved.status_code == 200
+        lid = saved.json()["id"]
+        assert client.get(f"/api/levels/{lid}?player_id=owner-secret-1").status_code == 200
+        assert client.get(f"/api/levels/{lid}?player_id=intruder-2").status_code == 404
+        assert client.get(f"/api/levels/{lid}").status_code == 404

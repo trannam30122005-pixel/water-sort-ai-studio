@@ -64,12 +64,14 @@ export const PlayTab: React.FC = () => {
   const [aiAgent, setAiAgent] = useState<'astar' | 'ppo'>('astar');
   const [aiSpeed, setAiSpeed] = useState<number>(1);
   const [aiPlaying, setAiPlaying] = useState(false);
+  const [aiTookOver, setAiTookOver] = useState(false);
   const [aiStatus, setAiStatus] = useState<string>('');
   const aiStopRef = useRef(false);
 
   const loadLevel = (lvl: LevelDTO, isRestart = false) => {
     aiStopRef.current = true;
     setAiPlaying(false);
+    setAiTookOver(false);
     setAiStatus('');
     setBoard(levelToState(lvl));
     setHistory([]);
@@ -100,29 +102,33 @@ export const PlayTab: React.FC = () => {
   const won = board ? isWon(board) : false;
   const deadlocked = board ? isDeadlock(board) : false;
 
-  // Send telemetry silently when winning or hitting deadlock
+  // Send telemetry silently when winning or hitting deadlock (skip AI-assisted & unsaved draft runs)
   useEffect(() => {
     if (!selectedLevel || !board || sessionLogged) return;
     if (won) {
       soundEngine.playWin();
-      markCompleted(selectedLevel.id);
+      if (selectedLevel.id > 0 && !aiTookOver) {
+        markCompleted(selectedLevel.id);
+      }
       setSessionLogged(true);
-      void api
-        .recordSession({
-          player_id: playerId,
-          level_id: selectedLevel.id,
-          won: true,
-          gave_up: false,
-          deadlock_hit: deadlockHit,
-          moves_count: movesCount,
-          optimal_moves: selectedLevel.optimal_moves || movesCount,
-          duration_sec: (Date.now() - startTimeRef.current) / 1000,
-          undo_count: undoCount,
-          restart_count: restartCount,
-          hint_count: hintCount,
-          extra_tube_used: extraTubeUsed,
-        })
-        .catch(() => {});
+      if (selectedLevel.id > 0 && !aiTookOver) {
+        void api
+          .recordSession({
+            player_id: playerId,
+            level_id: selectedLevel.id,
+            won: true,
+            gave_up: false,
+            deadlock_hit: deadlockHit,
+            moves_count: movesCount,
+            optimal_moves: selectedLevel.optimal_moves || movesCount,
+            duration_sec: (Date.now() - startTimeRef.current) / 1000,
+            undo_count: undoCount,
+            restart_count: restartCount,
+            hint_count: hintCount,
+            extra_tube_used: extraTubeUsed,
+          })
+          .catch(() => {});
+      }
     } else if (deadlocked && !deadlockHit) {
       setDeadlockHit(true);
     }
@@ -133,6 +139,7 @@ export const PlayTab: React.FC = () => {
     selectedLevel,
     board,
     sessionLogged,
+    aiTookOver,
     playerId,
     movesCount,
     undoCount,
@@ -193,7 +200,7 @@ export const PlayTab: React.FC = () => {
 
   const handleRestart = () => {
     if (!selectedLevel) return;
-    if (!won && movesCount >= 2 && !sessionLogged) {
+    if (!won && movesCount >= 2 && !sessionLogged && !aiTookOver && selectedLevel.id > 0) {
       void api
         .recordSession({
           player_id: playerId,
@@ -247,6 +254,8 @@ export const PlayTab: React.FC = () => {
   const claimExtraTube = () => {
     if (!board) return;
     setBoard(addEmptyTube(board));
+    // Preserve the unlocked extra empty tube across prior Undo snapshots
+    setHistory((prev) => prev.map((snap) => addEmptyTube(snap)));
     setExtraTubeUsed((e) => e + 1);
     setShowAdModal(false);
     setAiStatus('Booster applied: +1 Empty Tube unlocked!');
@@ -256,6 +265,7 @@ export const PlayTab: React.FC = () => {
     if (!board || won || aiPlaying) return;
     aiStopRef.current = false;
     setAiPlaying(true);
+    setAiTookOver(true);
     setAiStatus(`Computing ${aiAgent === 'astar' ? 'A* Exact Solver' : 'Maskable PPO RL'} path...`);
     try {
       const res = await api.solve({
@@ -263,6 +273,7 @@ export const PlayTab: React.FC = () => {
         mystery_counts: board.mysteryCounts,
         agent: aiAgent,
       });
+      if (aiStopRef.current) return;
       const moves: [number, number][] = res.moves || [];
       if (!moves.length) {
         setAiStatus(res.won ? 'Already solved!' : 'AI found no winning sequence from this state.');

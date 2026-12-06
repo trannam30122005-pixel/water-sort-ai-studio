@@ -19,7 +19,7 @@ from backend.ai.solver import get_hint, solve_astar
 from backend.config import ARTIFACTS_DIR
 from backend.db.models import LevelRecord
 from backend.db.session import get_db
-from backend.engine.watersort import CAPACITY, WaterSortState
+from backend.engine.watersort import CAPACITY, WaterSortState, validate_level
 
 router = APIRouter(prefix="/api/ai", tags=["ai"])
 
@@ -51,6 +51,9 @@ class ExportReportRequest(BaseModel):
 
 @router.post("/hint")
 def api_hint(body: BoardRequest) -> dict[str, Any]:
+    errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
+    if errs:
+        raise HTTPException(status_code=422, detail="; ".join(errs))
     state = WaterSortState.from_lists(body.tubes, body.mystery_counts, body.capacity)
     if state.is_won():
         return {"move": None, "reason": "already_won"}
@@ -62,6 +65,9 @@ def api_hint(body: BoardRequest) -> dict[str, Any]:
 
 @router.post("/solve")
 def api_solve(body: SolveRequest, request: Request) -> dict[str, Any]:
+    errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
+    if errs:
+        raise HTTPException(status_code=422, detail="; ".join(errs))
     state = WaterSortState.from_lists(body.tubes, body.mystery_counts, body.capacity)
     if body.agent == "astar":
         res = solve_astar(state, max_nodes=40000, weighted_fallback=True)
@@ -101,6 +107,9 @@ def api_solve(body: SolveRequest, request: Request) -> dict[str, Any]:
 
 @router.post("/playtest")
 def api_playtest(body: PlaytestRequest, request: Request) -> dict[str, Any]:
+    errs = validate_level(body.tubes, body.mystery_counts, body.capacity)
+    if errs:
+        raise HTTPException(status_code=422, detail="; ".join(errs))
     state = WaterSortState.from_lists(body.tubes, body.mystery_counts, body.capacity)
     ppo_agent = getattr(request.app.state, "ppo_agent", None)
     return run_playtest(

@@ -169,7 +169,7 @@ export const LevelLabTab: React.FC = () => {
 
   const handlePlayNow = () => {
     playCustomLevel({
-      id: Date.now(),
+      id: 0,
       name: levelName || 'Lab Draft',
       difficulty_tier: 'custom',
       capacity: 4,

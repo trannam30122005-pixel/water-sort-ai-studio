@@ -80,9 +80,13 @@ def list_levels(
 
 
 @router.get("/{level_id}")
-def get_level(level_id: int, db: Session = Depends(get_db)) -> dict[str, Any]:
+def get_level(
+    level_id: int,
+    player_id: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
     rec = db.query(LevelRecord).filter_by(id=level_id).first()
-    if rec is None:
+    if rec is None or (rec.is_custom and rec.owner_player_id != player_id):
         raise HTTPException(status_code=404, detail="Level not found.")
     return serialize_level(rec)
 
