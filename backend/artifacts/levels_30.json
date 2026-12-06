@@ -1,0 +1,1830 @@
+[
+  {
+    "id": 1,
+    "name": "Level 1 \u2014 First Pour",
+    "difficulty_tier": "easy",
+    "capacity": 4,
+    "tubes": [
+      [
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2,
+        2
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 11,
+    "ai_difficulty_score": 12.6,
+    "is_custom": false
+  },
+  {
+    "id": 2,
+    "name": "Level 2 \u2014 Pastel Trio",
+    "difficulty_tier": "easy",
+    "capacity": 4,
+    "tubes": [
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 10,
+    "ai_difficulty_score": 11.5,
+    "is_custom": false
+  },
+  {
+    "id": 3,
+    "name": "Level 3 \u2014 Fourfold Flow",
+    "difficulty_tier": "easy",
+    "capacity": 4,
+    "tubes": [
+      [
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        3,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        0
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 13,
+    "ai_difficulty_score": 21.5,
+    "is_custom": false
+  },
+  {
+    "id": 4,
+    "name": "Level 4 \u2014 Prism Mix",
+    "difficulty_tier": "easy",
+    "capacity": 4,
+    "tubes": [
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        0,
+        2
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 12,
+    "ai_difficulty_score": 25.1,
+    "is_custom": false
+  },
+  {
+    "id": 5,
+    "name": "Level 5 \u2014 Citrus Twist",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        3,
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 15,
+    "ai_difficulty_score": 19.1,
+    "is_custom": false
+  },
+  {
+    "id": 6,
+    "name": "Level 6 \u2014 Five Shades",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        1,
+        0,
+        3,
+        0
+      ],
+      [
+        3,
+        4,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        3,
+        3,
+        4
+      ],
+      [
+        2,
+        2,
+        1,
+        4
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 15,
+    "ai_difficulty_score": 35.1,
+    "is_custom": false
+  },
+  {
+    "id": 7,
+    "name": "Level 7 \u2014 Coral Stack",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        4,
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        3
+      ],
+      [
+        4,
+        3,
+        0,
+        3
+      ],
+      [
+        2,
+        2,
+        4,
+        0
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 16,
+    "ai_difficulty_score": 38.0,
+    "is_custom": false
+  },
+  {
+    "id": 8,
+    "name": "Level 8 \u2014 Glass Harmony",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        4,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        4,
+        1,
+        0
+      ],
+      [
+        2,
+        3,
+        1,
+        3
+      ],
+      [
+        4,
+        2,
+        3,
+        1
+      ],
+      [
+        1,
+        0,
+        3,
+        4
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 18,
+    "ai_difficulty_score": 52.8,
+    "is_custom": false
+  },
+  {
+    "id": 9,
+    "name": "Level 9 \u2014 Sixfold Swirl",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        3,
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        4,
+        4,
+        5
+      ],
+      [
+        3,
+        5,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        2,
+        4
+      ],
+      [
+        4,
+        1,
+        3,
+        5
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 21,
+    "ai_difficulty_score": 43.8,
+    "is_custom": false
+  },
+  {
+    "id": 10,
+    "name": "Level 10 \u2014 Amber Cascade",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        2,
+        4,
+        5,
+        1
+      ],
+      [
+        4,
+        3,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        5,
+        2
+      ],
+      [
+        2,
+        4,
+        5,
+        0
+      ],
+      [
+        5,
+        1,
+        3,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        4
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 20,
+    "ai_difficulty_score": 50.9,
+    "is_custom": false
+  },
+  {
+    "id": 11,
+    "name": "Level 11 \u2014 Velvet Layers",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        2,
+        4,
+        0,
+        5
+      ],
+      [
+        5,
+        1,
+        5,
+        2
+      ],
+      [
+        5,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        1,
+        4
+      ],
+      [
+        1,
+        0,
+        4,
+        2
+      ],
+      [
+        1,
+        4,
+        2,
+        3
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 21,
+    "ai_difficulty_score": 48.5,
+    "is_custom": false
+  },
+  {
+    "id": 12,
+    "name": "Level 12 \u2014 Crimson Bottleneck",
+    "difficulty_tier": "expert",
+    "capacity": 4,
+    "tubes": [
+      [
+        4,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        7,
+        3,
+        7
+      ],
+      [
+        0,
+        4,
+        7,
+        3
+      ],
+      [
+        5,
+        6,
+        6,
+        0
+      ],
+      [
+        0,
+        5,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        2,
+        4
+      ],
+      [
+        6,
+        2,
+        4,
+        5
+      ],
+      [
+        7,
+        3,
+        1,
+        5
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 26,
+    "ai_difficulty_score": 98.0,
+    "is_custom": false
+  },
+  {
+    "id": 13,
+    "name": "Level 13 \u2014 Breather Basin",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        1,
+        3,
+        2,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        3
+      ],
+      [
+        2,
+        1,
+        5,
+        5
+      ],
+      [
+        3,
+        3,
+        4,
+        2
+      ],
+      [
+        0,
+        4,
+        5,
+        1
+      ],
+      [
+        2,
+        0,
+        5,
+        1
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 19,
+    "ai_difficulty_score": 43.2,
+    "is_custom": false
+  },
+  {
+    "id": 14,
+    "name": "Level 14 \u2014 Sapphire Shift",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        2,
+        1,
+        3,
+        5
+      ],
+      [
+        0,
+        2,
+        2,
+        6
+      ],
+      [
+        4,
+        0,
+        6,
+        4
+      ],
+      [
+        1,
+        1,
+        5,
+        4
+      ],
+      [
+        3,
+        5,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        2,
+        4
+      ],
+      [
+        5,
+        0,
+        6,
+        6
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 21,
+    "ai_difficulty_score": 63.9,
+    "is_custom": false
+  },
+  {
+    "id": 15,
+    "name": "Level 15 \u2014 Spectrum Gate",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        5,
+        6,
+        0,
+        1
+      ],
+      [
+        2,
+        3,
+        2,
+        0
+      ],
+      [
+        6,
+        5,
+        3,
+        5
+      ],
+      [
+        2,
+        0,
+        1,
+        6
+      ],
+      [
+        1,
+        1,
+        3,
+        0
+      ],
+      [
+        3,
+        4,
+        4,
+        5
+      ],
+      [
+        6,
+        4,
+        4,
+        2
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 21,
+    "ai_difficulty_score": 66.3,
+    "is_custom": false
+  },
+  {
+    "id": 16,
+    "name": "Level 16 \u2014 Fog Awakens",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        3,
+        4,
+        0,
+        3
+      ],
+      [
+        0,
+        1,
+        4,
+        1
+      ],
+      [
+        1,
+        4,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        4,
+        2,
+        0,
+        3
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      2,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 17,
+    "ai_difficulty_score": 35.9,
+    "is_custom": false
+  },
+  {
+    "id": 17,
+    "name": "Level 17 \u2014 Hidden Depths",
+    "difficulty_tier": "medium",
+    "capacity": 4,
+    "tubes": [
+      [
+        3,
+        2,
+        3,
+        4
+      ],
+      [
+        4,
+        1,
+        0,
+        4
+      ],
+      [
+        2,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        4,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        2,
+        0
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 17,
+    "ai_difficulty_score": 43.6,
+    "is_custom": false
+  },
+  {
+    "id": 18,
+    "name": "Level 18 \u2014 Blind Pour",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        2,
+        4,
+        5,
+        0
+      ],
+      [
+        5,
+        4,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        2,
+        4,
+        5,
+        4
+      ],
+      [
+        2,
+        5,
+        3,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 21,
+    "ai_difficulty_score": 58.8,
+    "is_custom": false
+  },
+  {
+    "id": 19,
+    "name": "Level 19 \u2014 Mirage Flasks",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        5,
+        0,
+        0,
+        5
+      ],
+      [
+        3,
+        2,
+        4,
+        3
+      ],
+      [
+        4,
+        1,
+        2,
+        5
+      ],
+      [
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        3,
+        2,
+        0,
+        4
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      2,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 21,
+    "ai_difficulty_score": 43.6,
+    "is_custom": false
+  },
+  {
+    "id": 20,
+    "name": "Level 20 \u2014 Phantom Core",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        0,
+        3,
+        2,
+        3
+      ],
+      [
+        0,
+        3,
+        3,
+        1
+      ],
+      [
+        5,
+        2,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        5,
+        1
+      ],
+      [
+        0,
+        2,
+        5,
+        4
+      ],
+      [
+        4,
+        5,
+        1,
+        0
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 19,
+    "ai_difficulty_score": 59.5,
+    "is_custom": false
+  },
+  {
+    "id": 21,
+    "name": "Level 21 \u2014 Twilight Blend",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        0,
+        2,
+        0,
+        2
+      ],
+      [
+        6,
+        4,
+        3,
+        3
+      ],
+      [
+        1,
+        4,
+        2,
+        6
+      ],
+      [
+        5,
+        6,
+        3,
+        1
+      ],
+      [
+        5,
+        5,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        4,
+        1
+      ],
+      [
+        5,
+        3,
+        4,
+        6
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 22,
+    "ai_difficulty_score": 64.9,
+    "is_custom": false
+  },
+  {
+    "id": 22,
+    "name": "Level 22 \u2014 Abyssal Mystery",
+    "difficulty_tier": "expert",
+    "capacity": 4,
+    "tubes": [
+      [
+        1,
+        6,
+        7,
+        8
+      ],
+      [
+        8,
+        5,
+        1,
+        3
+      ],
+      [
+        0,
+        4,
+        3,
+        4
+      ],
+      [
+        2,
+        4,
+        7,
+        6
+      ],
+      [
+        8,
+        5,
+        6,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        8
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        5,
+        7,
+        4
+      ],
+      [
+        7,
+        6,
+        5,
+        3
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 31,
+    "ai_difficulty_score": 98.0,
+    "is_custom": false
+  },
+  {
+    "id": 23,
+    "name": "Level 23 \u2014 Obsidian Mist",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        2,
+        4,
+        3,
+        0
+      ],
+      [
+        4,
+        4,
+        2,
+        1
+      ],
+      [
+        6,
+        2,
+        0,
+        3
+      ],
+      [
+        6,
+        1,
+        3,
+        5
+      ],
+      [
+        5,
+        6,
+        4,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        6
+      ],
+      [
+        1,
+        2,
+        5,
+        5
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 21,
+    "ai_difficulty_score": 67.9,
+    "is_custom": false
+  },
+  {
+    "id": 24,
+    "name": "Level 24 \u2014 Crystal Maze",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        5,
+        4,
+        6,
+        0
+      ],
+      [
+        1,
+        4,
+        6,
+        6
+      ],
+      [
+        0,
+        3,
+        2,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        4,
+        3,
+        2
+      ],
+      [
+        3,
+        5,
+        3,
+        6
+      ],
+      [
+        1,
+        5,
+        5,
+        0
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      0,
+      2,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 25,
+    "ai_difficulty_score": 66.0,
+    "is_custom": false
+  },
+  {
+    "id": 25,
+    "name": "Level 25 \u2014 Alchemy Trial",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        4,
+        3,
+        3,
+        0
+      ],
+      [
+        2,
+        0,
+        5,
+        1
+      ],
+      [
+        7,
+        0,
+        0,
+        6
+      ],
+      [
+        1,
+        2,
+        1,
+        5
+      ],
+      [
+        5,
+        3,
+        2,
+        6
+      ],
+      [
+        4,
+        2,
+        1,
+        7
+      ],
+      [
+        4,
+        6,
+        7,
+        7
+      ],
+      [
+        6,
+        3,
+        5,
+        4
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      2,
+      0,
+      0,
+      2,
+      1,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "optimal_moves": 26,
+    "ai_difficulty_score": 63.5,
+    "is_custom": false
+  },
+  {
+    "id": 26,
+    "name": "Level 26 \u2014 Aurora Vault",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        0,
+        1,
+        6,
+        1
+      ],
+      [
+        6,
+        4,
+        3,
+        7
+      ],
+      [
+        0,
+        7,
+        2,
+        5
+      ],
+      [
+        2,
+        1,
+        4,
+        2
+      ],
+      [
+        5,
+        5,
+        2,
+        3
+      ],
+      [
+        6,
+        1,
+        0,
+        6
+      ],
+      [
+        3,
+        4,
+        3,
+        0
+      ],
+      [
+        5,
+        4,
+        7,
+        7
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 27,
+    "ai_difficulty_score": 64.1,
+    "is_custom": false
+  },
+  {
+    "id": 27,
+    "name": "Level 27 \u2014 Shadow Vessels",
+    "difficulty_tier": "expert",
+    "capacity": 4,
+    "tubes": [
+      [
+        6,
+        4,
+        5,
+        4
+      ],
+      [
+        3,
+        5,
+        4,
+        7
+      ],
+      [
+        3,
+        1,
+        3,
+        0
+      ],
+      [
+        7,
+        2,
+        5,
+        5
+      ],
+      [
+        2,
+        7,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        4,
+        7
+      ],
+      [
+        1,
+        6,
+        0,
+        0
+      ],
+      [
+        3,
+        6,
+        6,
+        1
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "optimal_moves": 25,
+    "ai_difficulty_score": 84.4,
+    "is_custom": false
+  },
+  {
+    "id": 28,
+    "name": "Level 28 \u2014 Prismatic Chaos",
+    "difficulty_tier": "hard",
+    "capacity": 4,
+    "tubes": [
+      [
+        8,
+        1,
+        3,
+        8
+      ],
+      [
+        5,
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        5,
+        1
+      ],
+      [
+        4,
+        2,
+        3,
+        7
+      ],
+      [
+        0,
+        0,
+        4,
+        6
+      ],
+      [
+        8,
+        2,
+        7,
+        6
+      ],
+      [
+        5,
+        6,
+        3,
+        5
+      ],
+      [
+        0,
+        7,
+        8,
+        1
+      ],
+      [
+        4,
+        6,
+        4,
+        7
+      ],
+      [],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      1,
+      0,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "optimal_moves": 29,
+    "ai_difficulty_score": 59.2,
+    "is_custom": false
+  },
+  {
+    "id": 29,
+    "name": "Level 29 \u2014 Grand Alchemist",
+    "difficulty_tier": "expert",
+    "capacity": 4,
+    "tubes": [
+      [
+        0,
+        5,
+        7,
+        3
+      ],
+      [
+        8,
+        7,
+        3,
+        1
+      ],
+      [
+        4,
+        3,
+        8,
+        2
+      ],
+      [
+        2,
+        5,
+        2,
+        4
+      ],
+      [
+        6,
+        0,
+        6,
+        6
+      ],
+      [
+        1,
+        5,
+        2,
+        8
+      ],
+      [
+        3,
+        4,
+        4,
+        7
+      ],
+      [
+        5,
+        0,
+        1,
+        8
+      ],
+      [
+        0,
+        7,
+        1,
+        6
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      2,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 30,
+    "ai_difficulty_score": 88.0,
+    "is_custom": false
+  },
+  {
+    "id": 30,
+    "name": "Level 30 \u2014 Singularity Sort",
+    "difficulty_tier": "expert",
+    "capacity": 4,
+    "tubes": [
+      [
+        1,
+        2,
+        4,
+        8
+      ],
+      [
+        1,
+        7,
+        3,
+        5
+      ],
+      [
+        6,
+        4,
+        5,
+        1
+      ],
+      [
+        7,
+        3,
+        5,
+        4
+      ],
+      [
+        7,
+        4,
+        2,
+        0
+      ],
+      [
+        8,
+        6,
+        0,
+        5
+      ],
+      [
+        8,
+        8,
+        6,
+        2
+      ],
+      [
+        7,
+        3,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        3,
+        6
+      ],
+      [],
+      []
+    ],
+    "mystery_counts": [
+      0,
+      2,
+      1,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      0,
+      0
+    ],
+    "optimal_moves": 33,
+    "ai_difficulty_score": 90.3,
+    "is_custom": false
+  }
+]

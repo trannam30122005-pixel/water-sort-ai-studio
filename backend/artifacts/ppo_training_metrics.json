@@ -1,0 +1,88 @@
+{
+  "algorithm": "Maskable PPO (SL Warm-Start + GAE RL Fine-Tuning)",
+  "device": "cpu",
+  "training_seconds": 16.7,
+  "best_eval_win_rate": 1.0,
+  "newbie_baseline_win_rate": 0.933,
+  "eval_board_count": 30,
+  "checkpoint_kb": 587.1,
+  "history": [
+    {
+      "step": 3422,
+      "phase": "SL Warm-Start",
+      "avg_reward": -1.438,
+      "eval_win_rate": 0.967,
+      "avg_steps": 16.77
+    },
+    {
+      "step": 20532,
+      "phase": "SL Warm-Start",
+      "avg_reward": -0.718,
+      "eval_win_rate": 0.967,
+      "avg_steps": 16.93
+    },
+    {
+      "step": 41064,
+      "phase": "SL Warm-Start",
+      "avg_reward": -0.473,
+      "eval_win_rate": 0.967,
+      "avg_steps": 18.0
+    },
+    {
+      "step": 61596,
+      "phase": "SL Warm-Start",
+      "avg_reward": -0.379,
+      "eval_win_rate": 1.0,
+      "avg_steps": 15.4
+    },
+    {
+      "step": 65692,
+      "phase": "Maskable PPO",
+      "avg_reward": 6.451,
+      "eval_win_rate": 0.967,
+      "avg_steps": 16.63
+    },
+    {
+      "step": 69788,
+      "phase": "Maskable PPO",
+      "avg_reward": 6.562,
+      "eval_win_rate": 0.967,
+      "avg_steps": 15.83
+    },
+    {
+      "step": 73884,
+      "phase": "Maskable PPO",
+      "avg_reward": 5.493,
+      "eval_win_rate": 0.933,
+      "avg_steps": 18.4
+    },
+    {
+      "step": 77980,
+      "phase": "Maskable PPO",
+      "avg_reward": 6.631,
+      "eval_win_rate": 0.9,
+      "avg_steps": 16.83
+    },
+    {
+      "step": 82076,
+      "phase": "Maskable PPO",
+      "avg_reward": 5.405,
+      "eval_win_rate": 0.9,
+      "avg_steps": 16.53
+    },
+    {
+      "step": 86172,
+      "phase": "Maskable PPO",
+      "avg_reward": 5.98,
+      "eval_win_rate": 0.9,
+      "avg_steps": 17.37
+    },
+    {
+      "step": 90268,
+      "phase": "Maskable PPO",
+      "avg_reward": 5.736,
+      "eval_win_rate": 0.967,
+      "avg_steps": 16.03
+    }
+  ]
+}
