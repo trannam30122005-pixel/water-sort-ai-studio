@@ -1,3 +1,12 @@
+---
+title: Water Sort AI Studio
+emoji: 🧪
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
+
 # Water Sort AI Studio
 
 **Playable Web Puzzle Game + AI/RL Level Testing + ML Game Analytics + GenAI Creative & Video-Ad Automation**
